@@ -1,0 +1,99 @@
+@use '../assets/styles/variables.scss' as var;
+@use '../assets/styles/material.scss' as mat;
+
+#wrapper-ola {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  justify-items: center;
+
+  #container {
+    overflow: auto;
+
+    #header {
+      margin: 20px 0;
+    }
+  }
+
+  #tituloPrincipal {
+    display: block;
+    margin-top: 10px;
+    font-weight: 300 !important;
+
+    #tituloTiempo {
+      margin: 0 10px;
+    }
+  }
+
+  .flex-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .search {
+    width: calc((100% - 125px)/3);
+  }
+
+}
+
+.select-all {
+  margin: 5px 17px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(200px, 1fr));
+  gap: 20px;
+  align-items: center;
+
+  @media (max-width: 1250px) {
+    // Cuando el ancho de la pantalla sea menor de 1250px
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    // Utiliza 'auto-fill' para que el grid se adapte y ocupe el espacio disponible
+    // Cada columna tendrá un ancho mínimo de 1fr y crecerá para ocupar todo el espacio disponible
+  }
+}
+
+@media (max-width: 768px) {
+  #wrapper-ola {
+    #container {}
+
+    .flex-container {
+      display: inline-block !important;
+    }
+
+    .search {
+      width: 100% !important;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  #wrapper-ola {
+    #container {}
+
+    .search {
+      width: 25%;
+    }
+  }
+}
+
+.no-session {
+  height: 100vh; // Altura completa de la pantalla
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center; // Para alinear el texto dentro del div
+  padding: 20px;
+
+  h2 {
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin-bottom: 20px;
+  }
+}

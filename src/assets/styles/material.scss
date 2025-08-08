@@ -1,0 +1,64 @@
+@use './variables.scss' as var;
+
+.primary-button {
+  height: 54px !important;
+  background: var.$primary-color !important;
+  color: white !important;
+  border-radius: 7px;
+  align-self: flex-start;
+
+  &:hover {
+    background: var.$primary-hover;
+  }
+
+  &.space {
+    margin: 5px !important;
+    height: 36px !important;
+  }
+}
+
+.secundary-button {
+  height: 40px;
+  background: var.$secundary-color;
+  color: var.$text-color;
+  border-radius: 7px;
+
+  .mat-button-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  &:hover {
+    background: var.$primary-hover;
+  }
+
+  &.space {
+    margin: 5px !important;
+    height: 36px !important;
+  }
+}
+
+.cancel-button {
+  height: 40px;
+  background: var.$cancel-color;
+  color: var.$text-color;
+  border-radius: 7px;
+
+  .mat-button-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  &.space {
+    margin: 5px !important;
+    height: 36px !important;
+  }
+}
+
+.input-width {
+  width: 100%;
+}
+
+::ng-deep .mat-form-field-type-mat-native-select.mat-focused:not(.mat-form-field-invalid) .mat-form-field-infix::after {
+  transform: rotate(180deg) !important;
+}
