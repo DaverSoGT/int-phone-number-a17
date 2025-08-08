@@ -97,3 +97,28 @@
     margin-bottom: 20px;
   }
 }
+
+:host ::ng-deep .custom {
+  /* Contenedor principal del input */
+  .ngx-intl-tel-input {
+    border: 1px solid rgba(0, 0, 0, 0.23);
+    border-radius: 4px;
+    padding: 2px 5px;
+    height: 52px; /* Altura similar a un campo 'outline' de Material */
+    display: flex;
+    align-items: center;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  /* Estilo cuando el campo está enfocado (haciendo clic en él) */
+  .ngx-intl-tel-input.is-focused {
+    border-color: #3f51b5; /* Color primario por defecto de Material, ajústalo a tu tema */
+    box-shadow: 0 0 0 1px #3f51b5;
+  }
+
+  /* Para que el input de texto no tenga su propio borde */
+  input#phone {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

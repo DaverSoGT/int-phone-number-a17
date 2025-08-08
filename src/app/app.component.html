@@ -1,20 +1,38 @@
-<form #f="ngForm" [formGroup]="phoneForm">
-  <ngx-intl-tel-input
-    [cssClass]="'custom'"
-    [preferredCountries]="[CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
-    [enableAutoCountrySelect]="true"
-    [enablePlaceholder]="true"
-    [searchCountryFlag]="true"
-    [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
-    [selectFirstCountry]="false"
-    [selectedCountryISO]="CountryISO.India"
-    [maxLength]="15"
-    [phoneValidation]="true"
-    [inputId]="'phone'"
-    name="phone"
-    formControlName="phone"
-  ></ngx-intl-tel-input>
-</form>
+<div id="wrapper-ola">
+
+  <div id="container" class="scroll">
+    <div class="row">
+      <div class="col col-12 filters">
+            
+        <div id="header">
+          <form #form="ngForm" [formGroup]="phoneForm" ngNativeValidate (ngSubmit)="searchData(form)" class="form">
+                <ngx-intl-tel-input
+                  [cssClass]="'custom'"
+                  [preferredCountries]="[CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                  [enableAutoCountrySelect]="true"
+                  [enablePlaceholder]="true"
+                  [searchCountryFlag]="true"
+                  [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                  [selectFirstCountry]="false"
+                  [selectedCountryISO]="CountryISO.India"
+                  [maxLength]="15"
+                  [phoneValidation]="true"
+                  [inputId]="'phone'"
+                  name="phone"
+                  formControlName="phone"
+          ></ngx-intl-tel-input>
+
+              <button mat-flat-button class="primary-button" type="submit" [disabled]="loading">
+                <mat-icon matPrefix>search</mat-icon>
+                  BUSCAR
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
